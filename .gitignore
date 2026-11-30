@@ -1,0 +1,50 @@
+# 根目录默认忽略，只放行下面列出的项目内容
+/*
+!/.gitignore
+!/frontend/
+!/backend/
+
+# 数据库只保留建表、初始化和升级脚本
+!/sql/
+/sql/*
+!/sql/migration/
+
+# 保留两份不含真实密码的配置示例，方便克隆后运行
+!/deploy/
+/deploy/*
+!/deploy/examples/
+/deploy/examples/*
+!/deploy/examples/application-dev.yml
+!/deploy/examples/application-prod.yml
+
+.idea/
+*.iml
+.vscode/
+.env
+.env.*
+!.env.example
+*.local.yml
+/backend/src/main/resources/application-dev.yml
+/backend/src/main/resources/application-prod.yml
+config/application-prod.yml
+
+# Build output, local uploads and logs
+target/
+/data/
+/backend/data/
+/demo-content/import-state.json
+/demo-content/import-state.json.tmp
+*.log
+*.tsbuildinfo
+
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+
+.cursor/
+.codex/
+.agents/
+.claude/
+.cursorrules
+AGENTS.md
+CLAUDE.md

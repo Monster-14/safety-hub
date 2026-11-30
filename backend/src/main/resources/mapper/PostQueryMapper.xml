@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.safetyhub.mapper.PostQueryMapper">
+    <select id="searchPublished" resultType="com.safetyhub.pojo.query.PostCardRow">
+        SELECT p.id,
+               r.id AS revisionId,
+               r.title,
+               r.summary,
+               r.visibility,
+               p.published_at AS publishedAt,
+               u.display_name AS authorName,
+               r.category_id AS categoryId,
+               c.name AS categoryName
+        FROM posts p
+        JOIN post_revisions r ON r.id = p.published_revision_id
+        JOIN users u ON u.id = p.author_id
+        LEFT JOIN categories c ON c.id = r.category_id
+        WHERE p.published = 1
+        <if test="member == false">
+            AND r.visibility = 'PUBLIC'
+        </if>
+        <if test="keyword != null">
+            AND (r.title LIKE #{keyword} ESCAPE '\\'
+              OR r.summary LIKE #{keyword} ESCAPE '\\'
+              OR r.content_md LIKE #{keyword} ESCAPE '\\')
+        </if>
+        <if test="categoryId != null">
+            AND r.category_id = #{categoryId}
+        </if>
+        <if test="tag != null and tag != ''">
+            AND EXISTS (
+                SELECT 1 FROM post_revision_tags prt
+                JOIN tags t ON t.id = prt.tag_id
+                WHERE prt.revision_id = r.id AND t.name = #{tag}
+            )
+        </if>
+        ORDER BY p.published_at DESC, p.id DESC
+    </select>
+</mapper>

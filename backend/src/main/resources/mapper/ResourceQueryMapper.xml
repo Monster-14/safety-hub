@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.safetyhub.mapper.ResourceQueryMapper">
+    <select id="searchPublished" resultType="com.safetyhub.pojo.query.ResourceCardRow">
+        SELECT s.id,
+               r.id AS revisionId,
+               r.name,
+               r.summary,
+               r.category,
+               r.version_label AS versionLabel,
+               r.platform,
+               r.visibility,
+               s.published_at AS publishedAt,
+               u.display_name AS authorName
+        FROM resources s
+        JOIN resource_revisions r ON r.id = s.published_revision_id
+        JOIN users u ON u.id = s.author_id
+        WHERE s.published = 1
+        <if test="member == false">
+            AND r.visibility = 'PUBLIC'
+        </if>
+        <if test="keyword != null">
+            AND (r.name LIKE #{keyword} ESCAPE '\\'
+              OR r.summary LIKE #{keyword} ESCAPE '\\'
+              OR r.description_md LIKE #{keyword} ESCAPE '\\')
+        </if>
+        <if test="category != null and category != ''">
+            AND r.category = #{category}
+        </if>
+        ORDER BY s.published_at DESC, s.id DESC
+    </select>
+</mapper>

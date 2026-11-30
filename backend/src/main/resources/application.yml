@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: safety-hub
+  profiles:
+    active: dev
+  flyway:
+    enabled: true
+    locations: classpath:sql/migration
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+    encoding:
+      charset: UTF-8
+      force: true
+  jackson:
+    datatype:
+      datetime:
+        write-dates-as-timestamps: false
+  web:
+    error:
+      include-message: never
+      include-stacktrace: never
+      include-binding-errors: never
+
+server:
+  port: 8080
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    default-enum-type-handler: org.apache.ibatis.type.EnumTypeHandler
+  global-config:
+    db-config:
+      id-type: auto
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+safetyhub:
+  jwt:
+    ttl: PT12H
+  storage:
+    max-bytes: 20971520

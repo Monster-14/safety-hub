@@ -1,0 +1,17 @@
+# Supply as external Spring configuration on the deployment host.
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+
+safetyhub:
+  jwt:
+    secret: ${SAFETYHUB_JWT_SECRET}
+    secure-cookie: true
+  admin:
+    username: ${SAFETYHUB_ADMIN_USERNAME:}
+    password: ${SAFETYHUB_ADMIN_PASSWORD:}
+    display-name: 管理员
+  storage:
+    location: /var/safety-hub/files

@@ -1,0 +1,70 @@
+.rm-section { color: #172439; }
+.rm-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 32px; }
+.rm-heading .eyebrow { margin: 0 0 16px; font-size: 11px; letter-spacing: .12em; color: #6560d5; }
+.rm-heading h2 { margin: 0; font-family: inherit; font-size: clamp(24px, 2.3vw, 34px); line-height: 1.5; font-weight: 650; letter-spacing: -.04em; }
+.rm-intro { flex-shrink: 0; padding-bottom: 5px; }
+.rm-intro p { margin: 0 0 8px; font-size: 13px; color: #626e81; }
+.rm-intro span { font-size: 12px; color: #9198a7; }
+.rm-mobile-break { display: none; }
+.rm-rail { display: flex; gap: 12px; height: 440px; position: relative; isolation: isolate; }
+.rm-card { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 12px; background: #38485b; color: #fff; transition: flex .65s cubic-bezier(.22,.68,0,1); }
+.rm-card.is-active { flex: 3.25 1 0; }
+.rm-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 55% center; position: absolute; inset: 0; transition: transform 1s ease, filter .65s ease; filter: saturate(.72) brightness(.87); }
+.rm-card[data-code="management"] .rm-photo { object-position: 60% center; }
+.rm-card[data-code="transit"] .rm-photo { object-position: center 56%; }
+.rm-card.is-active .rm-photo { filter: saturate(.9) brightness(1); transform: scale(1.025); }
+.rm-shade { position: absolute; inset: 0; background: linear-gradient(180deg,rgba(8,20,31,.12) 0%,rgba(8,20,31,.08) 25%,rgba(8,20,31,.52) 62%,rgba(8,20,31,.94) 100%); pointer-events: none; }
+.rm-select { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; cursor: pointer; border: 0; border-radius: inherit; background: transparent; }
+.rm-select:focus-visible { outline: 3px solid #c9c5ff; outline-offset: -6px; }
+.rm-card-index { position: absolute; top: 24px; left: 24px; font: 12px/1.2 ui-monospace, monospace; color: rgba(255,255,255,.8); border-bottom: 1px solid rgba(255,255,255,.4); padding-bottom: 10px; pointer-events: none; }
+.rm-copy { position: absolute; z-index: 2; bottom: 30px; left: 24px; right: 24px; pointer-events: none; }
+.rm-copy h3 { margin: 0; color: #fff; font-family: inherit; font-size: 21px; font-weight: 600; line-height: 1.55; letter-spacing: .02em; writing-mode: vertical-rl; }
+.rm-kicker { display: block; color: #dedfef; font-size: 11px; letter-spacing: .08em; white-space: nowrap; opacity: 0; height: 0; overflow: hidden; }
+.rm-expanded { opacity: 0; max-height: 0; overflow: hidden; visibility: hidden; }
+.rm-expanded p { color: #e1e4e9; font-size: 13px; line-height: 1.9; margin: 14px 0 12px; max-width: 400px; }
+.rm-tags { color: #b8c2cd; font-size: 11px; }
+.rm-card .rm-detail { display: flex; align-items: center; justify-content: space-between; margin-top: 22px; border-top: 1px solid rgba(255,255,255,.25); padding-top: 15px; color: #fff; text-decoration: none; font-size: 12px; pointer-events: auto; }
+.rm-detail span { font-size: 20px; line-height: 1; }
+.rm-detail:focus-visible { outline: 2px solid #c9c5ff; outline-offset: 4px; }
+.rm-card.is-active .rm-copy { left: 32px; right: 32px; }
+.rm-card.is-active h3 { writing-mode: horizontal-tb; font-size: clamp(25px,2.3vw,32px); }
+.rm-card.is-active .rm-kicker { height: auto; opacity: 1; margin-bottom: 8px; }
+.rm-card.is-active .rm-expanded { opacity: 1; max-height: 230px; visibility: visible; transition: opacity .3s ease .24s; }
+.rm-open { position: absolute; right: 21px; bottom: 30px; font-size: 24px; pointer-events: none; opacity: .85; }
+.rm-card.is-active .rm-open { display: none; }
+.rm-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 22px; }
+.rm-pagination { display: flex; align-items: center; gap: 24px; }
+.rm-count { font: 12px/1.5 ui-monospace, monospace; color: #26364a; }
+.rm-count span { color: #a3aab5; }
+.rm-dots { display: flex; gap: 5px; }
+.rm-dots button { position: relative; width: 30px; height: 24px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.rm-dots button::after { content: ''; display: block; height: 3px; background: #dfe3eb; border-radius: 2px; transition: background .2s; }
+.rm-dots button.is-active::after { background: #6860cc; }
+.rm-arrows { display: flex; gap: 8px; }
+.rm-arrows button { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 1px solid #dce1e9; border-radius: 50%; color: #26364a; background: transparent; cursor: pointer; font-size: 20px; transition: background .2s, color .2s; }
+.rm-arrows button:hover { background: #242e43; border-color: #242e43; color: #fff; }
+.rm-arrows button:disabled { opacity: .4; cursor: default; }
+.rm-credit { margin: 12px 0 0; color: #9098a5; font-size: 10px; line-height: 1.7; }
+.rm-credit a { color: inherit; text-decoration: none; margin-left: 6px; }
+.rm-credit a:hover { text-decoration: underline; }
+@media (min-width: 761px) and (max-width: 1050px) { .rm-heading { align-items: flex-start; flex-direction: column; gap: 14px; } .rm-intro span { display: none; } .rm-card.is-active { flex: 4.5 1 0; } .rm-copy { left: 18px; right: 18px; } .rm-open { right: 13px; font-size: 20px; } }
+@media (max-width: 760px) {
+  .rm-heading { display: block; margin-bottom: 24px; }
+  .rm-heading h2 { font-size: 27px; }
+  .rm-mobile-break { display: initial; }
+  .rm-intro { margin-top: 14px; }
+  .rm-intro p { font-size: 12px; }
+  .rm-intro span { display: none; }
+  .rm-rail { height: 440px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 12px; }
+  .rm-rail::-webkit-scrollbar { display: none; }
+  .rm-card, .rm-card.is-active { flex: 0 0 88%; scroll-snap-align: start; transition: none; }
+  .rm-rail::after { content: ''; flex: 0 0 calc(12% - 12px); }
+  .rm-copy, .rm-card.is-active .rm-copy { left: 24px; right: 24px; bottom: 26px; }
+  .rm-copy h3, .rm-card.is-active h3 { font-size: 25px; writing-mode: horizontal-tb; }
+  .rm-kicker { height: auto; opacity: 1; margin-bottom: 8px; font-size: 10px; letter-spacing: 0; }
+  .rm-expanded, .rm-card.is-active .rm-expanded { visibility: visible; max-height: 260px; opacity: 1; transition: none; }
+  .rm-expanded p { font-size: 12px; }
+  .rm-open { display: none; }
+  .rm-footer { padding-top: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .rm-card, .rm-photo, .rm-expanded { transition: none !important; } }
